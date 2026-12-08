@@ -1,0 +1,44 @@
+views:
+  - name: inventory_efficiency
+
+    cubes:
+      - join_path: mart_inventory_efficiency
+        includes:
+          - total_copies
+          - copies_never_rented
+          - total_rentals
+          - total_revenue
+          - films_not_stocked
+          - rentals_per_copy
+          - revenue_per_copy
+          - store_key
+          - film_key
+          - store_name
+          - title
+          - category_name
+          - stock_status
+          - demand_level
+          - film_rentals_per_copy
+
+      - join_path: mart_inventory_efficiency.dim_film
+        includes:
+          - rating
+          - rental_rate
+    
+    access_policy:
+      - group: admin
+        member_level:
+          includes: "*"
+
+      - group: store_manager
+        member_level:
+          includes: "*"
+        row_level:
+          filters:
+            - member: store_key
+              operator: equals
+              values: ["{ securityContext.store_id }"]
+
+      - group: analyst
+        member_level:
+          includes: "*"

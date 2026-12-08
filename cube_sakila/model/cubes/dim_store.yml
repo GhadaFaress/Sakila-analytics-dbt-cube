@@ -1,0 +1,26 @@
+cubes:
+  - name: dim_store
+    sql_table: analytics.dim_store
+    public: false
+
+    dimensions:
+      - name: store_key
+        sql: store_key
+        type: number
+        primary_key: true
+
+      - name: store_name
+        sql: store_name
+        type: string
+
+      - name: city
+        sql: city
+        type: string
+
+      - name: country
+        sql: country
+        type: string
+
+      - name: manager_name
+        sql: manager_name
+        type: string

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fct_rentals
+    columns:
+      - name: rental_key
+        tests: [unique, not_null]
+      - name: store_key
+        tests:
+          - relationships: {to: ref('dim_store'), field: store_key}
+      - name: film_key
+        tests:
+          - relationships: {to: ref('dim_film'), field: film_key}
+      - name: customer_key
+        tests:
+          - relationships: {to: ref('dim_customer'), field: customer_key}
+      - name: staff_key
+        tests:
+          - relationships: {to: ref('dim_staff'), field: staff_key}
+      - name: inventory_key
+        tests:
+          - relationships: {to: ref('dim_inventory'), field: inventory_key}
+      - name: rental_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: return_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: return_status
+        tests:
+          - accepted_values:
+              values: ['On time', 'Late', 'Not returned']
+
+  - name: fct_payments
+    columns:
+      - name: payment_id
+        tests: [unique, not_null]
+      - name: store_key
+        tests:
+          - relationships: {to: ref('dim_store'), field: store_key}
+      - name: film_key
+        tests:
+          - relationships: {to: ref('dim_film'), field: film_key}
+      - name: customer_key
+        tests:
+          - relationships: {to: ref('dim_customer'), field: customer_key}
+      - name: staff_key
+        tests:
+          - relationships: {to: ref('dim_staff'), field: staff_key}
+      - name: date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}

@@ -1,0 +1,34 @@
+cubes:
+  - name: dim_film
+    sql_table: analytics.dim_film
+    public: false
+
+    dimensions:
+      - name: film_key
+        sql: film_key
+        type: number
+        primary_key: true
+
+      - name: title
+        sql: title
+        type: string
+
+      - name: category_name
+        sql: category_name
+        type: string
+
+      - name: rating
+        sql: rating
+        type: string
+
+      - name: rental_rate
+        sql: rental_rate
+        type: number
+
+      - name: rental_duration_days
+        sql: rental_duration_days
+        type: number
+
+      - name: length_minutes
+        sql: length_minutes
+        type: number

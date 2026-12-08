@@ -1,0 +1,45 @@
+views:
+  - name: customer_loyalty
+
+    cubes:
+      - join_path: mart_customer_loyalty
+        includes:
+          - customer_count
+          - total_rentals
+          - total_revenue
+          - total_late_returns
+          - avg_rentals_per_customer
+          - avg_revenue_per_customer
+          - customer_key
+          - customer_name
+          - email
+          - status
+          - segment
+          - rentals_band
+          - revenue_group
+          - customer_late_rate
+
+      - join_path: mart_customer_loyalty.dim_customer
+        includes:
+          - country
+          - city
+          - home_store_key
+    
+    access_policy:
+      - group: admin
+        member_level:
+          includes: "*"
+
+      - group: store_manager
+        member_level:
+          includes: "*"
+        row_level:
+          filters:
+            - member: home_store_key
+              operator: equals
+              values: ["{ securityContext.store_id }"]
+
+      - group: analyst
+        member_level:
+          excludes:
+            - email

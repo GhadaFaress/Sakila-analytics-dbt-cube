@@ -1,0 +1,34 @@
+cubes:
+  - name: dim_customer
+    sql_table: analytics.dim_customer
+    public: false
+
+    dimensions:
+      - name: customer_key
+        sql: customer_key
+        type: number
+        primary_key: true
+
+      - name: customer_name
+        sql: customer_name
+        type: string
+
+      - name: email
+        sql: email
+        type: string
+
+      - name: is_active
+        sql: "CASE WHEN {CUBE}.is_active = 1 THEN 'Yes' ELSE 'No' END"
+        type: string
+
+      - name: home_store_key
+        sql: home_store_key
+        type: number
+
+      - name: city
+        sql: city
+        type: string
+
+      - name: country
+        sql: country
+        type: string

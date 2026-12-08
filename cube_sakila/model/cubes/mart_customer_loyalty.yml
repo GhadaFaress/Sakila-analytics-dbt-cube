@@ -1,0 +1,68 @@
+cubes:
+  - name: mart_customer_loyalty
+    sql_table: analytics.mart_customer_loyalty
+    public: false
+
+
+    joins:
+      - name: dim_customer
+        sql: "{CUBE}.customer_key = {dim_customer}.customer_key"
+        relationship: many_to_one
+
+    dimensions:
+      - name: customer_key
+        sql: customer_key
+        type: number
+        primary_key: true
+
+      - name: customer_name
+        sql: customer_name
+        type: string
+
+      - name: email
+        sql: email
+        type: string
+
+      - name: status
+        sql: status
+        type: string
+
+      - name: segment
+        sql: segment
+        type: string
+
+      - name: rentals_band
+        sql: rentals_band
+        type: number
+
+      - name: revenue_group
+        sql: revenue_group
+        type: string
+
+      - name: customer_late_rate
+        sql: late_rate
+        type: number
+
+    measures:
+      - name: customer_count
+        type: count
+
+      - name: total_rentals
+        sql: rentals
+        type: sum
+
+      - name: total_revenue
+        sql: revenue
+        type: sum
+
+      - name: total_late_returns
+        sql: late_returns
+        type: sum
+
+      - name: avg_rentals_per_customer
+        sql: "{total_rentals} / NULLIF({customer_count}, 0)"
+        type: number
+
+      - name: avg_revenue_per_customer
+        sql: "{total_revenue} / NULLIF({customer_count}, 0)"
+        type: number

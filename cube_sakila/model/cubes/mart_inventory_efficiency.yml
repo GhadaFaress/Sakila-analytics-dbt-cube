@@ -1,0 +1,79 @@
+cubes:
+  - name: mart_inventory_efficiency
+    sql_table: analytics.mart_inventory_efficiency
+    public: false
+
+
+    joins:
+      - name: dim_store
+        sql: "{CUBE}.store_key = {dim_store}.store_key"
+        relationship: many_to_one
+
+      - name: dim_film
+        sql: "{CUBE}.film_key = {dim_film}.film_key"
+        relationship: many_to_one
+
+    dimensions:
+      - name: store_key
+        sql: store_key
+        type: number
+        primary_key: true
+
+      - name: film_key
+        sql: film_key
+        type: number
+        primary_key: true
+
+      - name: store_name
+        sql: store_name
+        type: string
+
+      - name: title
+        sql: title
+        type: string
+
+      - name: category_name
+        sql: category_name
+        type: string
+
+      - name: stock_status
+        sql: stock_status
+        type: string
+
+      - name: demand_level
+        sql: demand_level
+        type: string
+
+      - name: film_rentals_per_copy
+        sql: rentals_per_copy
+        type: number
+
+    measures:
+      - name: total_copies
+        sql: copies
+        type: sum
+
+      - name: copies_never_rented
+        sql: copies_never_rented
+        type: sum
+
+      - name: total_rentals
+        sql: rentals
+        type: sum
+
+      - name: total_revenue
+        sql: revenue
+        type: sum
+
+      - name: films_not_stocked
+        type: count
+        filters:
+          - sql: "{CUBE}.stock_status = 'Not stocked'"
+
+      - name: rentals_per_copy
+        sql: "{total_rentals} / NULLIF({total_copies}, 0)"
+        type: number
+
+      - name: revenue_per_copy
+        sql: "{total_revenue} / NULLIF({total_copies}, 0)"
+        type: number

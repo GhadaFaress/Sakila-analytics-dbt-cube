@@ -1,0 +1,55 @@
+views:
+  - name: sales_analytics
+
+    cubes:
+      - join_path: fct_payments
+        includes:
+          - total_revenue
+          - original_revenue
+          - payment_count
+
+      - join_path: fct_payments.dim_store
+        includes:
+          - store_key
+          - store_name
+
+      - join_path: fct_payments.dim_film
+        includes:
+          - title
+          - category_name
+          - rating
+
+      - join_path: fct_payments.dim_customer
+        includes:
+          - customer_name
+          - email
+          - is_active
+          - country
+
+      - join_path: fct_payments.dim_date
+        includes:
+          - full_date
+          - year_number
+          - month_number
+          - month_label
+          - weekday_name
+          - is_weekend
+   
+    access_policy:
+      - group: admin
+        member_level:
+          includes: "*"
+
+      - group: store_manager
+        member_level:
+          includes: "*"
+        row_level:
+          filters:
+            - member: store_key
+              operator: equals
+              values: ["{ securityContext.store_id }"]
+
+      - group: analyst
+        member_level:
+          excludes:
+            - email

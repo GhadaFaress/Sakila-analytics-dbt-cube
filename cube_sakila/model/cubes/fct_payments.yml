@@ -1,0 +1,63 @@
+cubes:
+  - name: fct_payments
+    sql_table: analytics.fct_payments
+    public: false
+
+    joins:
+      - name: dim_store
+        sql: "{CUBE}.store_key = {dim_store}.store_key"
+        relationship: many_to_one
+
+      - name: dim_film
+        sql: "{CUBE}.film_key = {dim_film}.film_key"
+        relationship: many_to_one
+
+      - name: dim_date
+        sql: "{CUBE}.date_key = {dim_date}.date_key"
+        relationship: many_to_one
+      
+      - name: dim_customer
+        sql: "{CUBE}.customer_key = {dim_customer}.customer_key"
+        relationship: many_to_one
+
+    dimensions:
+      - name: payment_id
+        sql: payment_id
+        type: number
+        primary_key: true
+
+      - name: rental_id
+        sql: rental_id
+        type: number
+
+      - name: date_key
+        sql: date_key
+        type: number
+
+      - name: customer_key
+        sql: customer_key
+        type: number
+
+      - name: staff_key
+        sql: staff_key
+        type: number
+
+      - name: store_key
+        sql: store_key
+        type: number
+
+      - name: film_key
+        sql: film_key
+        type: number
+
+    measures:
+      - name: total_revenue
+        sql: amount
+        type: sum
+
+      - name: original_revenue
+        sql: original_amount
+        type: sum
+
+      - name: payment_count
+        type: count

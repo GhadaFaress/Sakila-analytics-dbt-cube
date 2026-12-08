@@ -1,0 +1,4 @@
+cubes:
+  - name: dim_return_date
+    extends: dim_date
+    public: false

@@ -1,0 +1,67 @@
+views:
+  - name: rental_analytics
+
+    cubes:
+      - join_path: fct_rentals
+        includes:
+          - rental_count
+          - returned_rental_count
+          - late_rental_count
+          - not_returned_count
+          - late_rate
+          - total_late_days
+          - avg_days_kept
+          - return_status
+          - rental_rate
+          - rental_duration_days
+          - rental_hour
+
+      - join_path: fct_rentals.dim_store
+        includes:
+          - store_key
+          - store_name
+
+      - join_path: fct_rentals.dim_film
+        includes:
+          - title
+          - category_name
+          - rating
+
+      - join_path: fct_rentals.dim_customer
+        includes:
+          - customer_name
+          - country
+
+      - join_path: fct_rentals.dim_date
+        includes:
+          - name: full_date
+            alias: rental_date
+          - name: month_label
+            alias: rental_month_label
+          - name: year_number
+            alias: rental_year
+
+      - join_path: fct_rentals.dim_return_date
+        includes:
+          - name: full_date
+            alias: return_date
+          - name: month_label
+            alias: return_month_label
+    
+    access_policy:
+      - group: admin
+        member_level:
+          includes: "*"
+
+      - group: store_manager
+        member_level:
+          includes: "*"
+        row_level:
+          filters:
+            - member: store_key
+              operator: equals
+              values: ["{ securityContext.store_id }"]
+
+      - group: analyst
+        member_level:
+          includes: "*"

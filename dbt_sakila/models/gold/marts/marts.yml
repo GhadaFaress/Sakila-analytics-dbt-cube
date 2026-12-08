@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: mart_customer_loyalty
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+      - name: segment
+        tests:
+          - accepted_values:
+              values: ['Heavy (35+)', 'Regular (25-34)', 'Light (under 25)']
+      - name: revenue_group
+        tests:
+          - accepted_values:
+              values: ['Top 20%', 'Other 80%']
+
+  - name: mart_inventory_efficiency
+    columns:
+      - name: stock_status
+        tests:
+          - accepted_values:
+              values: ['Stocked', 'Not stocked']
+      - name: demand_level
+        tests:
+          - accepted_values:
+              values: ['Not stocked', 'High (5+ per copy)', 'Normal (2-5 per copy)', 'Low (2 or fewer per copy)']

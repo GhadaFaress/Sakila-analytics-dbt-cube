@@ -1,0 +1,20 @@
+# secrets
+.env
+profiles.yml
+
+# dbt build output
+dbt_sakila/target/
+dbt_sakila/logs/
+dbt_sakila/dbt_packages/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+
+# Cube local data
+.cubestore/
+
+# Power BI (optional: large files)
+*.pbix
